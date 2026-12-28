@@ -16,8 +16,10 @@ import org.json.JSONObject
 import java.io.File
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -58,6 +60,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SupervisorAccount
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.LockReset
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material3.*
@@ -96,6 +99,71 @@ internal fun decodePosterModel(posterPath: String?): Any? {
         }
     }
     return posterPath
+}
+
+/**
+ * Fast, offline typo-tolerant fuzzy matcher for library search.
+ * Returns a positive score when matched (higher = better match), or 0 for no match.
+ */
+private fun fuzzyMatchScore(rawQuery: String, rawTitle: String): Int {
+    val q = rawQuery.trim().lowercase()
+    val t = rawTitle.trim().lowercase()
+    if (q.isEmpty()) return 100
+    if (t == q) return 1000
+    if (t.startsWith(q)) return 900
+    if (t.contains(q)) return 800
+
+    // Split into words and allow typos per word (e.g. "braking bad" -> "Breaking Bad")
+    val qWords = q.split(Regex("\\s+")).filter { it.isNotBlank() }
+    val tWords = t.split(Regex("\\s+")).filter { it.isNotBlank() }
+    if (qWords.isEmpty() || tWords.isEmpty()) return 0
+
+    var totalScore = 0
+    for (qw in qWords) {
+        val maxDist = when {
+            qw.length <= 2 -> 0
+            qw.length <= 4 -> 1
+            qw.length <= 7 -> 2
+            else -> 3
+        }
+        var bestWordScore = 0
+        for (tw in tWords) {
+            when {
+                tw.startsWith(qw) -> bestWordScore = maxOf(bestWordScore, 220)
+                tw.contains(qw) -> bestWordScore = maxOf(bestWordScore, 180)
+                else -> {
+                    val d = levenshteinDistance(qw, tw)
+                    if (d <= maxDist) {
+                        bestWordScore = maxOf(bestWordScore, 150 - d * 35)
+                    }
+                }
+            }
+        }
+        if (bestWordScore == 0) return 0
+        totalScore += bestWordScore
+    }
+    return totalScore
+}
+
+private fun levenshteinDistance(a: String, b: String): Int {
+    if (a == b) return 0
+    if (a.isEmpty()) return b.length
+    if (b.isEmpty()) return a.length
+    val prev = IntArray(b.length + 1) { it }
+    val curr = IntArray(b.length + 1)
+    for (i in a.indices) {
+        curr[0] = i + 1
+        for (j in b.indices) {
+            val cost = if (a[i] == b[j]) 0 else 1
+            curr[j + 1] = minOf(
+                curr[j] + 1,
+                prev[j + 1] + 1,
+                prev[j] + cost
+            )
+        }
+        System.arraycopy(curr, 0, prev, 0, prev.size)
+    }
+    return prev[b.length]
 }
 
 class MainActivity : ComponentActivity() {
@@ -460,9 +528,17 @@ fun FlickAVerseHome(
     }
     val filtered = remember(sectionSeries, activeStatus, searchQuery) {
         val q = searchQuery.trim().lowercase()
-        sectionSeries.filter {
-            (activeStatus == "All" || it.status == activeStatus) &&
-                (q.isEmpty() || it.title.lowercase().contains(q))
+        val statusMatched = sectionSeries.filter { activeStatus == "All" || it.status == activeStatus }
+        if (q.isEmpty()) {
+            statusMatched
+        } else {
+            statusMatched
+                .mapNotNull { item ->
+                    val score = fuzzyMatchScore(q, item.title)
+                    if (score > 0) item to score else null
+                }
+                .sortedByDescending { it.second }
+                .map { it.first }
         }
     }
 
@@ -917,6 +993,7 @@ fun FlickAVerseHome(
         SettingsSheet(
             colors = colors,
             isDark = isDark,
+            series = series,
             onToggleTheme = onToggleTheme,
             onLogout = {
                 showSettings = false
@@ -1095,16 +1172,56 @@ private fun SeriesCard(
 private fun SettingsSheet(
     colors: AppColors,
     isDark: Boolean,
+    series: List<SeriesItem>,
     onToggleTheme: (Boolean) -> Unit,
     onLogout: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
     var confirmLogout by remember { mutableStateOf(false) }
     val isPasswordUser = remember {
         FirebaseRepo.auth.currentUser?.providerData?.any { it.providerId == "password" } == true
     }
     var resetMsg by remember { mutableStateOf("") }
     var resetIsError by remember { mutableStateOf(false) }
+    var exportMsg by remember { mutableStateOf("") }
+    var exportIsError by remember { mutableStateOf(false) }
+    val exportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        try {
+            val arr = JSONArray()
+            series.forEach { s ->
+                arr.put(JSONObject().apply {
+                    put("title", s.title)
+                    put("year", s.year ?: JSONObject.NULL)
+                    put("category", s.category)
+                    put("status", s.status)
+                    put("seasons_total", s.seasonsTotal)
+                    put("seasons_watched", s.seasonsWatched)
+                    put("watched_seasons", JSONArray(s.watchedSeasons))
+                    put("description", s.description ?: JSONObject.NULL)
+                    put("poster_path", s.posterPath ?: JSONObject.NULL)
+                })
+            }
+            val payload = JSONObject().apply {
+                put("app", "Flick-A-Verse")
+                put("version", BuildConfig.VERSION_NAME)
+                put("exported_at", System.currentTimeMillis())
+                put("count", series.size)
+                put("series", arr)
+            }.toString(2)
+            context.contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(payload.toByteArray(Charsets.UTF_8))
+            }
+            exportIsError = false
+            exportMsg = "Exported ${series.size} titles to JSON."
+        } catch (e: Exception) {
+            exportIsError = true
+            exportMsg = e.localizedMessage ?: "Export failed"
+        }
+    }
     val sheetScope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -1193,6 +1310,42 @@ private fun SettingsSheet(
 
             // Account actions
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.surfaceAlt)
+                        .clickable {
+                            if (series.isEmpty()) {
+                                exportIsError = true
+                                exportMsg = "Nothing to export yet."
+                            } else {
+                                exportLauncher.launch("flick-a-verse-backup.json")
+                            }
+                        }
+                        .padding(horizontal = 14.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(Icons.Default.Download, contentDescription = null, tint = colors.textPrimary, modifier = Modifier.size(20.dp))
+                    Text(
+                        "Export watchlist (JSON)",
+                        fontFamily = ManropeFont,
+                        color = colors.textPrimary,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+                if (exportMsg.isNotEmpty()) {
+                    Text(
+                        exportMsg,
+                        fontFamily = ManropeFont,
+                        color = if (exportIsError) colors.danger else colors.success,
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(start = 4.dp)
+                    )
+                }
+
                 if (isPasswordUser) {
                     Row(
                         modifier = Modifier

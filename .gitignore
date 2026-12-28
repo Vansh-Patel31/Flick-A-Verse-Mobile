@@ -8,5 +8,8 @@ local.properties
 .kotlin/
 .env
 app/google-services.json
+*.jks
+*.keystore
+keystore.properties
 
 APP_CONTEXT.md

@@ -59,6 +59,12 @@ private data class TvMazeSuggestion(
     val summary: String
 )
 
+private val tvMazeSearchCache = object : LinkedHashMap<String, List<TvMazeSuggestion>>(40, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<TvMazeSuggestion>>?): Boolean {
+        return size > 40
+    }
+}
+
 @Composable
 fun AdminStudioScreen(
     isDark: Boolean,
@@ -106,7 +112,12 @@ fun AdminStudioScreen(
             suggestions = emptyList()
             return@LaunchedEffect
         }
-        delay(350)
+        val cacheKey = title.trim().lowercase()
+        tvMazeSearchCache[cacheKey]?.let { cached ->
+            suggestions = cached
+            return@LaunchedEffect
+        }
+        delay(300)
         suggestions = withContext(Dispatchers.IO) {
             try {
                 val q = URLEncoder.encode(title.trim(), "UTF-8")
@@ -116,7 +127,7 @@ fun AdminStudioScreen(
                 }
                 if (conn.responseCode !in 200..299) return@withContext emptyList()
                 val arr = JSONArray(conn.inputStream.bufferedReader().readText())
-                buildList {
+                val parsed = buildList {
                     for (i in 0 until minOf(5, arr.length())) {
                         val show = arr.getJSONObject(i).getJSONObject("show")
                         val rawSummary = if (show.isNull("summary")) "" else show.optString("summary", "")
@@ -134,6 +145,8 @@ fun AdminStudioScreen(
                         )
                     }
                 }
+                if (parsed.isNotEmpty()) tvMazeSearchCache[cacheKey] = parsed
+                parsed
             } catch (_: Exception) {
                 emptyList()
             }
