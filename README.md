@@ -1,28 +1,24 @@
-# Flick-a-Verse Mobile
+# Flick-A-Verse
 
-> A sleek, native Android series & watchlist tracker built with **Kotlin**, **Jetpack Compose**, and **Firebase** — designed to keep everything you watch organized in one clean place.
+**A fast, ad-free Android TV series and reality show tracker built with Kotlin, Jetpack Compose, and Firebase.**
 
----
+Track scripted series cleanly, log individual seasons for non-sequential reality shows, search your library with offline fuzzy matching, and share your watchlist via a 6-digit Friend ID.
 
-## Why Flick-a-Verse?
-
-Most watchlist apps feel cluttered, slow, or packed with ads and features you never asked for. **Flick-a-Verse Mobile** was built to solve one simple problem:
-
-**Track every show and series you watch with speed, clarity, and a modern dark UI.**
-
-Whether you're keeping track of ongoing seasons, switching between multiple shows, or managing your personal library on the go, Flick-a-Verse gives you a distraction-free Android experience that syncs cleanly in the cloud.
+> **Status:** Currently in **private beta testing** (`v3.5`). Not publicly released yet — reach out on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Flick-Works/Flick-A-Verse-Mobile) for early access.
 
 ---
 
-## What It Does (Key Features)
+## Features
 
-- **Personal Series Library** — Browse your watchlist in a clean 2-column grid with status filters so you always know what you're watching, finished, or planning next.
-- **Season & Progress Tracking** — Open any series card to view its poster, full details, and update your progress effortlessly.
-- **TVMaze Search & Autofill** — Quickly search shows and fetch poster artwork automatically using the public TVMaze API.
-- **Cloud Sync & Offline Cache** — Backed by Firebase Authentication and Cloud Firestore, with local caching so your library opens fast even on slow connections.
-- **Google Sign-In & Email Auth** — Secure sign-in using Credential Manager Google Sign-In or Email/Password.
-- **Custom Profile & Liquid Glass UI** — Modern Material 3 + Jetpack Compose interface with custom navigation, smooth splash animations, and profile management.
-- **Built-in Admin Controls** — Manage series entries, user approvals, and access cleanly from inside the app.
+- **Series & Reality Shows Modes** — Track scripted shows sequentially or toggle exact individual seasons for non-sequential reality shows.
+- **Offline Fuzzy Search** — Typo-tolerant library search powered by in-app Levenshtein matching (e.g., *“braking bad”* finds *Breaking Bad*), zero server cost, instant offline results.
+- **TVMaze Auto-Fill + LRU Cache** — Pull official posters, ratings, season counts, and synopses straight from TVMaze with 300ms debounce and in-memory caching.
+- **6-Digit Friend ID Sharing** — Share a clean 6-digit ID so friends can browse your library in read-only mode.
+- **Offline-First Local Cache** — Opens immediately from cached data and syncs seamlessly with Cloud Firestore.
+- **Watchlist JSON Export** — Export your entire library (`flick-a-verse-backup.json`) anytime from Settings via Android's native document picker.
+- **Custom Artwork Uploads** — Pick posters from gallery (auto-compressed on device) or paste an HTTPS URL.
+- **Modern Editorial UI** — Dark/light themes, liquid-glass bottom navigation, smooth Compose animations, and a seamless Twitter/X-style splash transition.
+- **Secure Authentication** — Google Sign-In (Credential Manager) and Email/Password auth with email verification and password reset.
 
 ---
 
@@ -30,28 +26,50 @@ Whether you're keeping track of ongoing seasons, switching between multiple show
 
 | Layer | Technology |
 |---|---|
-| **Language** | Kotlin |
-| **UI Framework** | Jetpack Compose + Material 3 |
-| **Auth & Database** | Firebase Authentication & Cloud Firestore |
-| **Metadata / Posters** | TVMaze Public API |
-| **Image Loading** | Coil Compose |
-| **Async / State** | Kotlin Coroutines |
-| **Minimum Android** | Android 8.0 (API 26) |
+| **Language** | Kotlin (JVM 17) |
+| **UI** | Jetpack Compose · Material 3 · Liquid Glass Backdrop |
+| **Backend & Auth** | Firebase Authentication · Cloud Firestore |
+| **Networking & Media** | TVMaze REST API · Coil Image Loader |
+| **Architecture** | Single-Activity Compose · Offline-First JSON Cache |
+| **Target** | Android 8.0+ (`minSdk 26`, `targetSdk 35`, `compileSdk 36`) |
 
 ---
 
-## Note on Configuration
+## Building From Source
 
-For security, private Firebase configuration files (such as `app/google-services.json`, `.env`, and `local.properties`) are **intentionally excluded** via `.gitignore` and are not included in this public repository.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Flick-Works/Flick-A-Verse-Mobile.git
+   cd Flick-A-Verse-Mobile
+   ```
+2. Add your Firebase config at `app/google-services.json` *(gitignored)*.
+3. *(Optional for signed release builds)* Create `keystore.properties` in the project root *(gitignored)*:
+   ```properties
+   storeFile=your-release-keystore.jks
+   storePassword=your-store-password
+   keyAlias=your-key-alias
+   keyPassword=your-key-password
+   ```
+4. Build via Android Studio or Gradle:
+   ```bash
+   ./gradlew assembleDebug
+   ./gradlew assembleRelease
+   ```
+
+> **Note:** For Google Sign-In to work on a signed release APK, register your keystore's `SHA-1` and `SHA-256` fingerprints in Firebase Console.
+
+---
+
+## Links
+
+- **Website:** [flick-works.github.io/Flick-a-Verse-Website](https://flick-works.github.io/Flick-a-Verse-Website/)
+- **Privacy Policy:** [privacy.html](https://flick-works.github.io/Flick-a-Verse-Website/privacy.html)
+- **Terms & Conditions:** [terms.html](https://flick-works.github.io/Flick-a-Verse-Website/terms.html)
+- **Instagram:** [@Vansh._.patel31](https://instagram.com/Vansh._.patel31)
+- **X (Twitter):** [@FlickForReal69](https://x.com/FlickForReal69)
 
 ---
 
 ## License
 
-**All Rights Reserved — Copyright (c) 2026 Flick (Vansh Patel / Flick-Works)**
-
-This repository is public for **viewing and evaluation only**. You **must obtain written permission** from Flick before copying, modifying, redistributing, compiling, or using any part of this code or app. See the [LICENSE](./LICENSE) file for full terms.
-
----
-
-Built by **[Flick-Works](https://github.com/Flick-Works)**
+Built by **Flick-Works**. Private beta — all rights reserved unless otherwise noted.
