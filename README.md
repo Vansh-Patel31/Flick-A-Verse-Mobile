@@ -1,12 +1,35 @@
+<div align="center">
+
 # Flick-A-Verse
 
 **A fast, ad-free Android TV series and reality show tracker built with Kotlin, Jetpack Compose, and Firebase.**
 
-Track scripted series cleanly, log individual seasons for non-sequential reality shows, search your library with offline fuzzy matching, and share your watchlist via a 6-digit Friend ID.
+<p>
+  <img src="https://img.shields.io/badge/Version-v3.5%20Private%20Beta-e50914?style=for-the-badge" alt="Version v3.5 Private Beta" />
+  <img src="https://img.shields.io/badge/Kotlin-JVM%2017-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+" />
+  <img src="https://img.shields.io/badge/Ads-None-111827?style=for-the-badge" alt="Ad-Free" />
+</p>
 
-> **Status:** Currently in **private beta testing** (`v3.5`). Not publicly released yet — reach out on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Flick-Works/Flick-A-Verse-Mobile) for early access.
+<p>
+  <a href="https://flick-works.github.io/Flick-a-Verse-Website/">
+    <img src="https://img.shields.io/badge/Website-Flick--A--Verse-000000?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" />
+  </a>
+  <a href="https://instagram.com/Vansh._.patel31">
+    <img src="https://img.shields.io/badge/Instagram-%40Vansh.\_.patel31-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" />
+  </a>
+  <a href="https://x.com/FlickForReal69">
+    <img src="https://img.shields.io/badge/X-%40FlickForReal69-000000?style=flat-square&logo=x&logoColor=white" alt="X" />
+  </a>
+</p>
+
+</div>
 
 ---
+
+> **Status:** Currently in **private beta testing** (`v3.5`). Not publicly released yet — reach out on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Flick-Works/Flick-A-Verse-Mobile) for early access.
 
 ## Features
 
@@ -17,7 +40,7 @@ Track scripted series cleanly, log individual seasons for non-sequential reality
 - **Offline-First Local Cache** — Opens immediately from cached data and syncs seamlessly with Cloud Firestore.
 - **Watchlist JSON Export** — Export your entire library (`flick-a-verse-backup.json`) anytime from Settings via Android's native document picker.
 - **Custom Artwork Uploads** — Pick posters from gallery (auto-compressed on device) or paste an HTTPS URL.
-- **Modern Editorial UI** — Dark/light themes, liquid-glass bottom navigation, smooth Compose animations, and a seamless Twitter/X-style splash transition.
+- **Modern Editorial UI** — Dark/light themes, liquid-glass bottom navigation, smooth Compose animations, and a seamless splash transition.
 - **Secure Authentication** — Google Sign-In (Credential Manager) and Email/Password auth with email verification and password reset.
 
 ---
@@ -60,16 +83,24 @@ Track scripted series cleanly, log individual seasons for non-sequential reality
 
 ---
 
-## Links
+## Legal
 
-- **Website:** [flick-works.github.io/Flick-a-Verse-Website](https://flick-works.github.io/Flick-a-Verse-Website/)
-- **Privacy Policy:** [privacy.html](https://flick-works.github.io/Flick-a-Verse-Website/privacy.html)
-- **Terms & Conditions:** [terms.html](https://flick-works.github.io/Flick-a-Verse-Website/terms.html)
-- **Instagram:** [@Vansh._.patel31](https://instagram.com/Vansh._.patel31)
-- **X (Twitter):** [@FlickForReal69](https://x.com/FlickForReal69)
+<p>
+  <a href="https://flick-works.github.io/Flick-a-Verse-Website/privacy.html">
+    <img src="https://img.shields.io/badge/Privacy%20Policy-Read%20Now-111827?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy Policy" />
+  </a>
+  <a href="https://flick-works.github.io/Flick-a-Verse-Website/terms.html">
+    <img src="https://img.shields.io/badge/Terms%20%26%20Conditions-Read%20Now-111827?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Terms & Conditions" />
+  </a>
+</p>
+
+- [Privacy Policy](https://flick-works.github.io/Flick-a-Verse-Website/privacy.html)
+- [Terms & Conditions](https://flick-works.github.io/Flick-a-Verse-Website/terms.html)
 
 ---
 
-## License
+<div align="center">
 
-Built by **Flick-Works**. Private beta — all rights reserved unless otherwise noted.
+Built by **Flick-Works** · Private Beta · All rights reserved unless otherwise noted.
+
+</div>
