@@ -137,7 +137,7 @@ fun SeasonChecklistGrid(
 fun MadeByFlickCredits(colors: AppColors, versionLabel: String = "v${BuildConfig.VERSION_NAME}") {
     val uriHandler = LocalUriHandler.current
     val links = listOf(
-        "GitHub" to "https://github.com/Flick-Works",
+        "GitHub" to "https://github.com/Vansh-Patel31",
         "Instagram" to "https://instagram.com/Vansh._.patel31",
         "X" to "https://x.com/FlickForReal69"
     )

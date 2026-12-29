@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <a href="https://flick-works.github.io/Flick-a-Verse-Website/">
+  <a href="https://vansh-patel31.github.io/Flick-a-Verse-Website/">
     <img src="https://img.shields.io/badge/Website-Flick--A--Verse-000000?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" />
   </a>
   <a href="https://instagram.com/Vansh._.patel31">
@@ -29,7 +29,7 @@
 
 ---
 
-> **Status:** Currently in **private beta testing** (`v3.5`). Not publicly released yet — reach out on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Flick-Works/Flick-A-Verse-Mobile) for early access.
+> **Status:** Currently in **private beta testing** (`v3.5`). Not publicly released yet — reach out on [Instagram](https://instagram.com/Vansh._.patel31) or [GitHub](https://github.com/Vansh-Patel31/Flick-A-Verse-Mobile) for early access.
 
 ## Features
 
@@ -62,7 +62,7 @@
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Flick-Works/Flick-A-Verse-Mobile.git
+   git clone https://github.com/Vansh-Patel31/Flick-A-Verse-Mobile.git
    cd Flick-A-Verse-Mobile
    ```
 2. Add your Firebase config at `app/google-services.json` *(gitignored)*.
@@ -86,21 +86,21 @@
 ## Legal
 
 <p>
-  <a href="https://flick-works.github.io/Flick-a-Verse-Website/privacy.html">
+  <a href="https://vansh-patel31.github.io/Flick-a-Verse-Website/privacy.html">
     <img src="https://img.shields.io/badge/Privacy%20Policy-Read%20Now-111827?style=for-the-badge&logo=shield&logoColor=white" alt="Privacy Policy" />
   </a>
-  <a href="https://flick-works.github.io/Flick-a-Verse-Website/terms.html">
+  <a href="https://vansh-patel31.github.io/Flick-a-Verse-Website/terms.html">
     <img src="https://img.shields.io/badge/Terms%20%26%20Conditions-Read%20Now-111827?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Terms & Conditions" />
   </a>
 </p>
 
-- [Privacy Policy](https://flick-works.github.io/Flick-a-Verse-Website/privacy.html)
-- [Terms & Conditions](https://flick-works.github.io/Flick-a-Verse-Website/terms.html)
+- [Privacy Policy](https://vansh-patel31.github.io/Flick-a-Verse-Website/privacy.html)
+- [Terms & Conditions](https://vansh-patel31.github.io/Flick-a-Verse-Website/terms.html)
 
 ---
 
 <div align="center">
 
-Built by **Flick-Works** · Private Beta · All rights reserved unless otherwise noted.
+Built by **Vansh-Patel31** · Private Beta · All rights reserved unless otherwise noted.
 
 </div>
